@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Ainsley Moye</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barrio&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Logo">
+      <span class="brand-title">Ainsley in GC</span>
+    </a>
+
+<nav>
+  <ul class="star-nav">
+    <li><a href="index.html" class="star-link"><span>Home</span></a></li>
+    <li><a href="about.html" class="star-link"><span>About</span></a></li>
+    <li><a href="gallery.html" class="star-link active"><span>Gallery</span></a></li>
+    <li><a href="work.html" class="star-link"><span>Work</span></a></li>
+    <li><a href="contact.html" class="star-link"><span>Contact</span></a></li>
+  </ul>
+</nav>
+  </header>
+
+  <main>
+    <h1 style="margin-top: 40px; font-size: 3rem; text-align:center;">DESIGN</h1>
+
+<section class="gallery-container" aria-label="Gallery">
+
+  <div class="img-box"><img src="images/hadestownPrint.png" alt="Gallery image 1"></div>
+  <div class="img-box"><img src="images/stamp.png" alt="Gallery image 2"></div>
+  <div class="img-box"><img src="images/movie-poster.png" alt="Gallery image 3"></div>
+
+  <div class="img-box"><img src="images/tiger.png" alt="Gallery image 4"></div>
+  <div class="img-box"><img src="images/music-poster.jpg" alt="Gallery image 5"></div>
+  <div class="img-box"><img src="images/design.jpg" alt="Gallery image 6"></div>
+  
+  </section>
+  </main>
+
+  <footer>
+    <p>Ainsley Moye, 2025</p>
+  </footer>
+
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const boxes = document.querySelectorAll(".img-box");
+
+  const observerOptions = {
+    root: null,
+    rootMargin: "0px 0px -10% 0px",
+    threshold: 0.12
+  };
+
+  const onIntersect = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(onIntersect, observerOptions);
+  boxes.forEach(box => observer.observe(box));
+});
+</script>
+</body>
+</html>
